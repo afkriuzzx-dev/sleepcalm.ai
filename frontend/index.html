@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Calm Premium AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <h1>Sleep Calm</h1>
+        <p class="muted">Premium AI sleep support</p>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="auth">Auth</button>
+        <button class="nav-btn" data-tab="profile">Profile</button>
+        <button class="nav-btn" data-tab="chat">Chat</button>
+        <button class="nav-btn" data-tab="plan">Plan</button>
+        <button class="nav-btn" data-tab="care">Care</button>
+        <button class="nav-btn" data-tab="billing">Billing</button>
+        <button class="nav-btn" data-tab="admin">Admin</button>
+      </nav>
+      <div class="sidebar-footer">
+        <label>Language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+        </select>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div id="sessionInfo">Not logged in</div>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </header>
+
+      <section id="tab-auth" class="tab active">
+        <div class="grid two">
+          <div class="card">
+            <h2>Create account</h2>
+            <input id="signupName" placeholder="Full name" />
+            <input id="signupEmail" placeholder="Email" />
+            <input id="signupPassword" type="password" placeholder="Password" />
+            <button id="signupBtn">Sign up</button>
+          </div>
+          <div class="card">
+            <h2>Login</h2>
+            <input id="loginEmail" placeholder="Email" />
+            <input id="loginPassword" type="password" placeholder="Password" />
+            <button id="loginBtn">Login</button>
+            <p class="muted">Admin demo: admin@example.com / Admin@123</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-profile" class="tab">
+        <div class="card">
+          <h2>Sleep profile</h2>
+          <div class="grid two">
+            <input id="sleepHours" placeholder="Sleep hours" />
+            <input id="issueType" placeholder="Main issue" />
+            <input id="bedtime" placeholder="Bedtime" />
+            <input id="wakeTime" placeholder="Wake time" />
+            <input id="caffeine" placeholder="Caffeine pattern" />
+            <input id="stressLevel" placeholder="Stress level" />
+          </div>
+          <textarea id="profileNotes" placeholder="Notes"></textarea>
+          <button id="saveProfileBtn">Save profile</button>
+        </div>
+      </section>
+
+      <section id="tab-chat" class="tab">
+        <div class="card grow">
+          <div id="chatBox" class="chat-box"></div>
+          <div class="toolbar">
+            <button id="voiceBtn" class="ghost">🎤 Voice input</button>
+            <button id="speakBtn" class="ghost">🔊 Speak last reply</button>
+          </div>
+          <textarea id="chatInput" placeholder="Tell me what is happening tonight..."></textarea>
+          <button id="sendChatBtn">Send</button>
+        </div>
+      </section>
+
+      <section id="tab-plan" class="tab">
+        <div class="card">
+          <h2>Tonight's plan</h2>
+          <button id="loadPlanBtn">Generate</button>
+          <div id="planBox"></div>
+        </div>
+      </section>
+
+      <section id="tab-care" class="tab">
+        <div class="grid two">
+          <div class="card">
+            <h2>Request human support</h2>
+            <select id="careSeverity">
+              <option value="normal">Normal</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <textarea id="careSummary" placeholder="Describe what support is needed"></textarea>
+            <button id="handoffBtn">Create handoff</button>
+          </div>
+          <div class="card">
+            <h2>Tickets</h2>
+            <button id="loadTicketsBtn" class="ghost">Load tickets</button>
+            <div id="ticketsBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-billing" class="tab">
+        <div class="card">
+          <h2>Upgrade to premium</h2>
+          <p class="muted">Starter uses Stripe if configured, otherwise mock checkout.</p>
+          <button id="checkoutBtn">Start checkout</button>
+          <div id="billingBox"></div>
+        </div>
+      </section>
+
+      <section id="tab-admin" class="tab">
+        <div class="card">
+          <h2>Admin metrics</h2>
+          <button id="loadMetricsBtn">Load metrics</button>
+          <pre id="metricsBox"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
